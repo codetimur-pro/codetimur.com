@@ -666,6 +666,41 @@ section.fullshot { border-top: none; padding: 0 !important; }
   .mentor .fullshot__media img { object-position: 28% 20%; }
 }
 
+/* ---- Vision Board (29.12) ---- */
+section.vkl { border-top: none; }
+.vkl { scroll-margin-top: 66px; }
+.vkl__in { display: grid; grid-template-columns: minmax(0, 1fr) min(49.2vw, 708px); gap: clamp(28px, 3.4vw, 50px); align-items: center; }
+.vkl__copy h2 { font-size: clamp(32px, 3.6vw, 54px); line-height: 1.06; margin: 22px 0 18px; text-wrap: balance; }
+.vkl__copy p { font-size: 20px; line-height: 1.5; max-width: 40ch; margin-bottom: 30px; }
+.vkl__kn { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.vkl__kn.vkl__kn--tel { display: none; }
+.vkl__chr { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 26px 0 20px; border-radius: 28px; background: linear-gradient(100deg, #f2ab35, #f8cf6a); color: #17130a; font-size: 17px; font-weight: 600; white-space: nowrap; text-decoration: none; box-shadow: 0 6px 26px rgba(242,171,53,0.28); transition: filter .2s, box-shadow .2s; }
+.vkl__chr:hover { filter: brightness(1.06); box-shadow: 0 8px 34px rgba(242,171,53,0.42); }
+.vkl__chr svg { width: 23px; height: 23px; flex: none; }
+.vkl__ss { font-size: 17px; color: var(--accent-light); text-decoration: underline; text-decoration-color: rgba(212,165,116,0.45); text-underline-offset: 5px; }
+.vkl__ss:hover { text-decoration-color: currentColor; }
+/* телефон: расширение туда не ставится — только сайт */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) { .vkl__kn.vkl__kn--pk { display: none; } .vkl__kn.vkl__kn--tel { display: flex; } }
+.vkl__yaz { font-size: 16px; line-height: 1.7; color: var(--text); margin-top: 0; }
+.vkl__okno { position: relative; left: min(4.8vw, 70px); margin-left: calc(-1 * min(4.8vw, 70px)); width: calc(100% + min(4.8vw, 70px)); background: #121315; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 30px 80px rgba(0,0,0,0.6); font-family: system-ui, sans-serif; color: #fff; }
+.vkl__tb { height: 38px; background: #2b2d31; display: flex; align-items: flex-end; gap: 12px; padding-left: 12px; }
+.vkl__tb > span { font-size: 18px; color: #bbb; padding-bottom: 5px; }
+.vkl__tab { height: 31px; background: #3d4046; border-radius: 9px 9px 0 0; display: flex; align-items: center; gap: 9px; padding: 0 12px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.vkl__tab svg { width: 18px; } .vkl__tab s { text-decoration: none; color: #bbb; margin-left: 14px; }
+.vkl__ad { height: 34px; background: #3d4046; display: flex; align-items: center; gap: 13px; padding: 0 13px; color: #c9cbd0; font-size: 16px; }
+.vkl__ad u { flex: 1; height: 22px; border-radius: 11px; background: #26282c; }
+.vkl__g { padding: 10px; display: grid; gap: 7px; }
+.vkl__r { display: grid; gap: 7px; grid-template-columns: 1fr 1.55fr 1fr; height: clamp(96px, 12.2vw, 176px); }
+.vkl__r--1 { grid-template-columns: 1.55fr 1fr 1fr; }
+.vkl__f { position: relative; border-radius: 9px; background-size: cover; overflow: hidden; }
+.vkl__f--on { box-shadow: 0 0 0 2px #3a7ef0; }
+.vkl__f b { position: absolute; inset: auto 0 0; padding: 34px 12px 9px; font-size: 16px; line-height: 1.2; font-weight: 600; background: linear-gradient(transparent, rgba(0,0,0,0.7)); }
+.vkl__f small { display: block; font-size: 12px; font-weight: 400; margin-top: 2px; }
+.svc-tip a { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--accent); text-decoration: none; }
+.svc-tip.on a { pointer-events: auto; }
+@media (min-width: 861px) and (max-width: 1240px) { .vkl__okno { left: 0; margin-left: 0; width: 100%; } }
+@media (max-width: 860px) { .vkl__in { grid-template-columns: minmax(0, 1fr); } .vkl__okno { left: 0; margin-left: 0; width: 100%; } .vkl__r { height: 25vw; } .vkl__f b { font-size: 14px; padding: 24px 9px 7px; } }
+
 /* ---- Плавный переход game → mentor (только десктоп) ---- */
 @media (min-width: 761px) {
   .game::after {
@@ -1247,23 +1282,31 @@ section.fullshot { border-top: none; padding: 0 !important; }
   <span class="divider-label__line"></span>
 </div>
 
-<!-- ===================== ЭКРАН 8 — Атмосфера игры ===================== -->
-<section class="screen fullshot game" id="game" data-screen-label="08 — Атмосфера игры">
-  <div class="fullshot__media">
-    <img src="/assets/pegasus_new.jpg" alt="Пегас — атмосфера игры" />
-  </div>
-  <div class="fullshot__scrim"></div>
-  <div class="container fullshot__overlay">
-    <div class="fullshot__copy reveal">
-      <span class="eyebrow">ТРАНСФОРМАЦИОННАЯ ИГРА</span>
-      <h2>Пробуди свой внутренний огонь</h2>
-      <div class="q">Авторская игра по работе с денежным мышлением</div>
-      <div class="fullshot__actions">
-        <a class="btn" href="https://codetimur.com/mentorship/" target="_blank" rel="noopener"><span>ПРЕДВАРИТЕЛЬНАЯ ЗАПИСЬ НА ИГРУ</span> <span class="arr">→</span></a>
+<!-- ===================== Vision Board (29.12) ===================== -->
+<section class="screen vkl" id="vision-board" data-screen-label="Vision Board">
+  <div class="container vkl__in">
+    <div class="vkl__copy reveal">
+      <span class="eyebrow">VISION BOARD</span>
+      <h2>Твоё будущее начинается с&nbsp;видения</h2>
+      <p>Твои мечты в&nbsp;каждой новой вкладке браузера</p>
+      <div class="vkl__kn vkl__kn--pk">
+        <a class="vkl__chr" href="https://chromewebstore.google.com/detail/fdfgmlinnppjfdabjmdanoecoibbhbob" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12.000 7.200L21.897 7.200A11 11 0 0 0 2.894 5.829L7.843 14.400A4.8 4.8 0 0 1 12.000 7.200Z" fill="currentColor" stroke="#f3b547" stroke-width="1"/><path d="M16.157 14.400L11.208 22.971A11 11 0 0 0 21.897 7.200L12.000 7.200A4.8 4.8 0 0 1 16.157 14.400Z" fill="currentColor" stroke="#f3b547" stroke-width="1"/><path d="M7.843 14.400L2.894 5.829A11 11 0 0 0 11.208 22.971L16.157 14.400A4.8 4.8 0 0 1 7.843 14.400Z" fill="currentColor" stroke="#f3b547" stroke-width="1"/><circle cx="12" cy="12" r="5.4" fill="#f3b547"/><circle cx="12" cy="12" r="3.9" fill="currentColor"/></svg>Добавить в Chrome — бесплатно</a>
+        <a class="vkl__ss" href="https://visionboardmaker.pro/" target="_blank" rel="noopener">или собрать доску на сайте →</a>
+        <div class="vkl__yaz">Начать можно без&nbsp;регистрации<br>После регистрации доступны все&nbsp;языки</div>
       </div>
+      <div class="vkl__kn vkl__kn--tel">
+        <a class="btn btn--solid" href="https://visionboardmaker.pro/" target="_blank" rel="noopener"><span>СОБРАТЬ СВОЮ ДОСКУ</span> <span class="arr">→</span></a>
+        <div class="vkl__yaz">Бесплатно. Начать можно без&nbsp;регистрации<br>После регистрации доступны все&nbsp;языки</div>
+      </div>
+    </div>
+    <div class="vkl__okno reveal" role="img" aria-label="Доска мечт Vision Board в новой вкладке браузера">
+      <div class="vkl__tb"><div class="vkl__tab"><svg viewBox="0 0 51 39" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M0 0.0341682C0 0.0820007 25.3417 38.8831 25.4493 38.9992C25.5099 39.0676 28.4489 34.6121 38.2345 19.6397C45.2291 8.93832 50.9727 0.150337 50.9996 0.0956688C51.0466 0.0136681 47.2938 0 25.5233 0C11.4872 0 0 0.0136681 0 0.0341682ZM40.3195 3.64913C40.1715 3.73113 38.0664 4.89967 35.6385 6.23906L31.2266 8.67864L25.0122 8.67181H18.7978L13.72 6.08188L8.64228 3.49196H24.6154L40.5885 3.48512L40.3195 3.64913ZM43.9445 4.48966C43.8773 4.599 40.0101 10.5237 35.3493 17.658L26.8684 30.6349L26.8482 25.3321L26.8348 20.0224L30.2312 15.0475L33.6276 10.0659L38.8197 7.18892C41.678 5.61037 44.0319 4.31199 44.0454 4.31199C44.0588 4.30515 44.0118 4.38716 43.9445 4.48966ZM21.4409 15.5806L24.4809 20.0429V25.5781C24.4809 28.6259 24.4674 31.0996 24.454 31.0859C24.4271 31.0586 13.9487 15.0202 10.1824 9.24583L7.94283 5.80854L13.1686 8.4668L18.401 11.1251L21.4409 15.5806Z"/></svg>Новая вкладка<s>×</s></div><span>+</span></div>
+      <div class="vkl__ad">←<span>↻</span><u></u></div>
+      <div class="vkl__g"><div class="vkl__r vkl__r--0"><div class="vkl__f" style="background-image:url(/assets/vkladka/beg.webp);background-position:22% 30%"></div><div class="vkl__f vkl__f--on" style="background-image:url(/assets/vkladka/bali.webp);background-position:50% 45%"><b>Я живу на Бали<small>Просыпаюсь у океана</small></b></div><div class="vkl__f" style="background-image:url(/assets/vkladka/gory.webp);background-position:50% 40%"></div></div><div class="vkl__r vkl__r--1"><div class="vkl__f" style="background-image:url(/assets/vkladka/dom.webp);background-position:50% 50%"></div><div class="vkl__f" style="background-image:url(/assets/vkladka/zip.webp);background-position:24% 50%"></div><div class="vkl__f" style="background-image:url(/assets/vkladka/chakry.webp);background-position:50% 25%"></div></div><div class="vkl__r vkl__r--0"><div class="vkl__f" style="background-image:url(/assets/vkladka/kayak.webp);background-position:72% 50%"></div><div class="vkl__f" style="background-image:url(/assets/vkladka/avto.webp);background-position:70% 70%"></div><div class="vkl__f" style="background-image:url(/assets/vkladka/basket.webp);background-position:25% 40%"></div></div></div>
     </div>
   </div>
 </section>
+
 
 <!-- ===================== ЭКРАН 9 — Наставничество ===================== -->
 <section class="screen fullshot mentor" id="mentor" data-screen-label="09 — Наставничество">
@@ -2180,7 +2223,7 @@ window.__startTree = function () {
     { id:'test',     cat:'base',   name:'Тестирование',          desc:'Анализ и формирование твоего персонального пути',                     x:.055, y:.2 },
     { id:'pick',     cat:'base',   name:'Подбор',                desc:'Индивидуальная настройка привычек, спорта и практик',                 x:.065, y:.335 },
     { id:'abil',     cat:'base',   name:'Развитие способностей', desc:'Трекинг регулярности и фокус на стратегии',                           x:.175, y:.36 },
-    { id:'vis',      cat:'base',   name:'Видение',               desc:'Формирование карты истинных желаний',                                  x:.16, y:.235 },
+    { id:'vis',      cat:'base',   name:'Видение',               desc:'Формирование карты истинных желаний', url:'https://visionboardmaker.pro/',                                  x:.16, y:.235 },
     { id:'foc',      cat:'base',   name:'Фокус',                 desc:'Стратегия достижения целей и внедрения привычек',                     x:.225, y:.18 },
     { id:'flow',     cat:'base',   name:'Поток',                 desc:'Развитие личной эффективности и дисциплины',                          x:.275, y:.135 },
     { id:'diary',    cat:'base',   name:'Дневник осознанности',  desc:'Инсайты, отчёты и осознанные наблюдения',                             x:.315, y:.105 },
@@ -2584,7 +2627,7 @@ window.__startTree = function () {
     tip.innerHTML =
       '<div class="stag">' + CAT_LABEL[s.cat] + '</div>' +
       '<h4>' + s.name + '</h4>' +
-      '<p>' + s.desc + '</p>';
+      '<p>' + s.desc + '</p>' + (s.url ? '<a href="' + s.url + '" target="_blank" rel="noopener">Открыть доску →</a>' : '');
     const tipW = 260, tipH = 104;
     let tx = tipX + 22, ty = tipY - 16;
     if (tx + tipW > W - 8) tx = tipX - tipW - 16;
